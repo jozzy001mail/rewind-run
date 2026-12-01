@@ -1,0 +1,78 @@
+/* Rewind Run — interface. One palette, one set of durations, no gradients. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #171233; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #ece7d8; }
+canvas#game { display: block; position: fixed; inset: 0; touch-action: none; }
+
+.hidden { display: none !important; }
+#hud-note { display: none; }
+
+.screen {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(10, 8, 24, 0.55);
+  z-index: 10;
+}
+.panel {
+  background: #1c1436;
+  border: 2px solid #454b73;
+  border-radius: 12px;
+  padding: 28px 34px;
+  max-width: 560px;
+  width: calc(100% - 40px);
+  max-height: calc(100% - 40px);
+  overflow-y: auto;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+h1 {
+  font-size: 52px; letter-spacing: 4px; color: #ffd166;
+  text-shadow: 3px 3px 0 #8a3b46;
+  margin-bottom: 8px;
+}
+h2 { font-size: 30px; color: #ffd166; margin-bottom: 14px; }
+.tagline { font-size: 18px; color: #ece7d8; margin-bottom: 6px; }
+.sub { font-size: 14px; color: #8a93b8; margin-bottom: 20px; }
+p { font-size: 15px; line-height: 1.55; margin-bottom: 12px; }
+.foot { font-size: 12px; color: #8a93b8; margin-top: 18px; margin-bottom: 0; }
+
+.menu { display: flex; flex-direction: column; gap: 10px; align-items: center; margin-top: 8px; }
+button {
+  font-family: inherit; font-size: 17px; font-weight: 700;
+  color: #ece7d8; background: #2e3350;
+  border: 2px solid #454b73; border-radius: 8px;
+  padding: 11px 28px; min-width: 220px; cursor: pointer;
+  transition: background 120ms ease, transform 120ms ease, border-color 120ms ease;
+}
+button:hover, button:focus-visible {
+  background: #454b73; border-color: #ffd166; outline: none;
+  transform: translateY(-1px);
+}
+button:active { transform: translateY(0); }
+button.primary { background: #8a3b46; border-color: #ffd166; }
+button.primary:hover, button.primary:focus-visible { background: #a8485a; }
+button:disabled { opacity: 0.45; cursor: default; transform: none; }
+
+.keys { margin: 0 auto 14px; border-collapse: collapse; text-align: left; }
+.keys td { padding: 6px 14px; font-size: 15px; border-bottom: 1px solid #2e3350; }
+.keys td:first-child { color: #ffd166; font-weight: 700; }
+
+#level-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.level-btn {
+  display: flex; align-items: center; gap: 12px;
+  min-width: 0; width: 100%; text-align: left; padding: 10px 16px;
+}
+.level-btn .lv-num {
+  background: #8a3b46; color: #fff; font-weight: 800;
+  width: 30px; height: 30px; line-height: 30px; text-align: center;
+  border-radius: 6px; flex: none;
+}
+.level-btn .lv-name { flex: 1; }
+.level-btn .lv-meta { color: #8a93b8; font-size: 13px; font-weight: 400; }
+.level-btn.locked .lv-num { background: #2e3350; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 36px; }
+  .panel { padding: 20px; }
+  button { min-width: 180px; }
+}

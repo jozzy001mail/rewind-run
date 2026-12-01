@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opengame.io/schema/opengame.json",
+  "title": "Rewind Run",
+  "tagline": "auto",
+  "description": "A precision platformer where you rewind the last three seconds to escape spikes and traps. Tight jumps, limited rewinds, and a race against the clock.",
+  "genre": "platformer",
+  "kind": "game",
+  "controls": "auto",
+  "players": "auto"
+}
